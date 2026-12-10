@@ -28,9 +28,9 @@ import {
 	str,
 } from "@earendil-works/p4/v1";
 import { callerKey } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { ids, type ServerError } from "@earendil-works/p4/v1/testing";
 import { PLUGINS, WORKER } from "../src/install.ts";
-import { SERVER_MODULE, type ServerEnd, type ServerError, startServer } from "../src/server.ts";
+import { SERVER_MODULE, type ServerEnd, startServer } from "../src/server.ts";
 import { ProbeAgents } from "./plugins/probe/contract.ts";
 
 /** The probe (`test/plugins/probe/`): a test server's plugin under test (`testServer({ plugins: [PROBE] })`). */
