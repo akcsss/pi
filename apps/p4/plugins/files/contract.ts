@@ -24,7 +24,7 @@ import {
 	union,
 	WorkspaceId,
 } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
+import { MachineId } from "@earendil-works/p4/v1/environments";
 import { filesPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations-de`).
@@ -38,9 +38,6 @@ export const FilePath = str({ min: 1, max: 4096, pattern: "^/" });
  * checked at the wire.
  */
 export const FileName = str({ min: 1, max: 255, pattern: "^(?!\\.\\.?$)[^/\\\\\\x00]+$" });
-
-/** A machine's id as Files' params and the download route's query take it. */
-export const FilesMachine = str<MachineId>({ min: 1, max: 200 });
 
 /** What an entry is: a link is listed as itself, never followed (`info` resolves it). */
 export const FileEntryKind = oneOf("file", "directory", "symlink");
@@ -134,7 +131,7 @@ export const Files = filesPlugin.remote("files", {
 	// 2: `search` (ERNDL-710); 3: `complete`; 4: `page`. An older holder gets `contract_mismatch` (a page from before
 	// reloads).
 	version: 4,
-	params: { workspace: WorkspaceId, machine: FilesMachine },
+	params: { workspace: WorkspaceId, machine: MachineId },
 	hostAddress: () => Server(),
 	// An admitted person's admission carries no data.
 	admission: obj({}),
