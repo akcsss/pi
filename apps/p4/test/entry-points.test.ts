@@ -425,7 +425,6 @@ describe("the entry points", () => {
 				"messageOf",
 				"moveOption",
 				"namedContext",
-				"namedValue",
 				"navigate",
 				"overrideStateOf",
 				"pageHold",
