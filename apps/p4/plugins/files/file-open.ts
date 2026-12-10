@@ -5,7 +5,7 @@
 // path, the folder of its step) and how a path is said (relative in the working folder, `~/…` in home, else full).
 // Page only (the base bundle's `/v1/web` types).
 
-import type { OpenAt } from "@earendil-works/p4/v1/web";
+import type { OpenAt } from "@earendil-works/p4/v1/web/mentions";
 import { FilePane } from "./contract.web.ts";
 import type { FileSubject } from "./file-mention.ts";
 

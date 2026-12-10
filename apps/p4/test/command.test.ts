@@ -19,16 +19,18 @@ import { promisify } from "node:util";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import { encodeSnapshot } from "@earendil-works/chord/sync";
 import { processLock } from "@earendil-works/chord/workers/child";
-import { BackupKind, ThisDevice, withTicks } from "@earendil-works/p4/v1";
+import { withTicks } from "@earendil-works/p4/v1";
+import { BackupKind } from "@earendil-works/p4/v1/backup";
+import { ThisDevice } from "@earendil-works/p4/v1/environments";
 import { FileSystemSyncRemote, NodeExecutionEnv, ServerRuntime, Things } from "@earendil-works/p4/v1/server";
 import { testServer } from "@earendil-works/p4/v1/testing";
 import { BackupDevice } from "../plugins/backup/device.ts";
 import { oneOf } from "../plugins/backup/test/backup-world.ts";
 import { storeWithWriter } from "../plugins/backup/test/store-with-writer.ts";
-import { ThingsStore } from "../plugins/things/contract.server.ts";
 import { RESTART_EXIT } from "../src/files.ts";
 import { COMMAND, SUPERVISOR } from "../src/install.ts";
 import { exchange, serverSocket, supervisorSocket, takeSocket } from "../src/local-socket.ts";
+import { ThingsStore } from "../src/things/contract.server.ts";
 import { alive, launch, PROBE, startOf } from "./support.ts";
 import { eventually } from "./until.ts";
 
@@ -284,7 +286,8 @@ describe("the p4 command", { concurrency: true }, () => {
 		assert.equal((await p4("status", "--wait", "1")).code, 2);
 	});
 
-	it("restores names the Pis in a folder when it can't tell which, and refuses a Pi that holds anything", async (t) => {
+	// A Pi in use is never written over: the backup plugin's restore refuses it (`notNewPi`, its onboarding test).
+	it("restore asks whose backup when a folder holds several Pis', and takes --from or --radius, not both", async (t) => {
 		const { p4, home } = await homeOf(t);
 		const folder = join(home, "backups");
 		await mkdir(folder);
@@ -302,17 +305,14 @@ describe("the p4 command", { concurrency: true }, () => {
 		} finally {
 			await writer.close();
 		}
-		const which = await p4("restore", "--from", folder, "--pi", "two");
+		// No input to answer with: it names both and ends.
+		const which = await p4("restore", "--from", folder, "--pi", "two", "--port", "0");
 		assert.equal(which.code, 1, which.out);
-		assert.match(which.out, /several Pis' backups here/);
+		assert.match(which.out, /Restore which:/);
 		assert.match(which.out, /aaa/);
 		assert.match(which.out, /bbb/);
-		// A Pi that holds anything is never written over.
-		await mkdir(join(home, ".pi", "p4", "two"), { recursive: true });
-		await writeFile(join(home, ".pi", "p4", "two", "anything"), "");
-		const used = await p4("restore", "--from", folder, "--device", "aaa", "--pi", "two");
-		assert.equal(used.code, 1);
-		assert.match(used.out, /is not empty/);
+		assert.match(which.out, /no answer: the input ended/);
+		await p4("stop", "--pi", "two");
 		assert.equal((await p4("restore", "--from", folder, "--radius")).code, 2, "a folder or Radius, not both");
 		assert.equal((await p4("status", "--from", folder)).code, 2, "--from is restore's only");
 		assert.equal((await p4("status", "--radius")).code, 2, "--radius is restore's only");
@@ -321,10 +321,10 @@ describe("the p4 command", { concurrency: true }, () => {
 	it("restores a Pi a folder backed up and starts it: its port and its owner's sign-in link", async (t) => {
 		const { p4, home } = await homeOf(t);
 		const folder = join(home, "backups");
-		const device = await backedUpTo(folder);
+		await backedUpTo(folder);
 		const restored = await p4("restore", "--from", folder, "--pi", "two", "--port", "0");
 		assert.equal(restored.code, 0, restored.out);
-		assert.match(restored.out, new RegExp(`restored the Pi ${device} into .*two`));
+		assert.match(restored.out, /restoring… the Pi restarts as the restored one/);
 		assert.match(restored.out, /port \d+\. Open http:\/\/127\.0\.0\.1:\d+\/_p4\/sign-in\/owner\/#\S+$/m);
 		assert.match((await p4("status", "--pi", "two")).out, /running/);
 	});

@@ -17,7 +17,6 @@
 import {
 	awaitWithContext,
 	type Context,
-	ConversationKey,
 	type FacetHost,
 	type NativeWatchable,
 	type P4Principal,
@@ -26,14 +25,9 @@ import {
 	withCancel,
 	withTicks,
 } from "@earendil-works/p4/v1";
-import {
-	admitBySessionAccess,
-	type HeldThing,
-	HeldThings,
-	type Holding,
-	type OpenHarness,
-	SessionHarness,
-} from "@earendil-works/p4/v1/worker";
+import { ConversationKey } from "@earendil-works/p4/v1/harness";
+import { admitBySessionAccess, type HeldThing } from "@earendil-works/p4/v1/worker";
+import { HeldThings, type Holding, type OpenHarness, SessionHarness } from "@earendil-works/p4/v1/worker/harness";
 import { AgentsFilesKind, type AgentsFilesSwitches } from "./contract.ts";
 import type { AgentsLoads } from "./loads.ts";
 import { promptPlugin } from "./plugin.ts";

@@ -5,16 +5,9 @@
 // `FilePreview`: a file shown in place; the pickers and Browse), the `file` mention type's page side
 // (`file-mention-web.tsx`: `@` lists files), and the plugin's texts.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import {
-	Components,
-	componentOf,
-	DescriptionIcon,
-	FolderIcon,
-	SessionParts,
-	sidePart,
-} from "@earendil-works/p4/v1/web";
-import { collectedByKey } from "../things/collect.ts";
+import { collectedByKey, defineFacet, Translations } from "@earendil-works/p4/v1";
+import { Components, componentOf, DescriptionIcon, FolderIcon } from "@earendil-works/p4/v1/web";
+import { SessionParts, sidePart } from "@earendil-works/p4/v1/web/transcript";
 import {
 	FileLink,
 	FilePane,

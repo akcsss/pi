@@ -17,17 +17,17 @@ import {
 	defineFacet,
 	type Host,
 	type KindName,
-	type MachineId,
 	type P4Principal,
 	type Reference,
-	SessionWorkspace,
 	sessionOf,
-	ThisDevice,
 	until,
 	type WorkspaceId,
 	withTicks,
 } from "@earendil-works/p4/v1";
+import { Project } from "@earendil-works/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
 import { makeThing, OneThing, Things } from "@earendil-works/p4/v1/server";
+import { AgentKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
 import {
 	ids,
 	ROOT_CONVERSATION as MAIN,
@@ -39,14 +39,12 @@ import {
 	testServer,
 } from "@earendil-works/p4/v1/testing";
 import { NodeExecutionEnv } from "@earendil-works/p4/v1/worker";
+import { ThingsStore } from "../../../src/things/contract.server.ts";
+import { NO_PARENT } from "../../../src/things/tables.ts";
+import { BY } from "../../../test/things/kind-server.ts";
 import { eventually, within } from "../../../test/until.ts";
-import { Project } from "../../coding/contract.ts";
 import { harnessWorld, holdingOf, ModelProviderKind, PROVIDER, SETTINGS } from "../../harness/test/world.ts";
-import { AgentKind } from "../../sessions/contract.ts";
 import { AgentStore } from "../../sessions/store.ts";
-import { ThingsStore } from "../../things/contract.server.ts";
-import { NO_PARENT } from "../../things/tables.ts";
-import { BY } from "../../things/test/kind-server.ts";
 import { type AgentsFilesId, AgentsFilesKind } from "../contract.ts";
 import { AgentsLoads } from "../loads.ts";
 import { type AgentsFilesRead, PromptContext } from "../prompt-context.ts";

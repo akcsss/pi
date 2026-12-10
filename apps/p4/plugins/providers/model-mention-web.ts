@@ -7,15 +7,11 @@
 // `MATCH_MIN` or more): a bare `@`, or letters merely in order, would bury people, things and files under every model.
 // Neither is opened by cmd+K (`purpose: "open"`: nothing found) nor by a click on its chip, which is the generic one.
 
-import { type FacetSelf, THINKING_LEVELS } from "@earendil-works/p4/v1";
-import {
-	AutoAwesomeIcon,
-	mentionType,
-	rankLabel,
-	type SourceItem,
-	type SourceProps,
-	StepsIcon,
-} from "@earendil-works/p4/v1/web";
+import type { FacetSelf } from "@earendil-works/p4/v1";
+import { THINKING_LEVELS } from "@earendil-works/p4/v1/harness";
+import { rankLabel } from "@earendil-works/p4/v1/mentions";
+import { AutoAwesomeIcon, StepsIcon } from "@earendil-works/p4/v1/web";
+import { mentionType, type SourceItem, type SourceProps } from "@earendil-works/p4/v1/web/mentions";
 import { useEffect } from "react";
 import type { ProviderRows } from "./contract.ts";
 import { useNewSessionModels, useSessionModels } from "./contract.web.ts";

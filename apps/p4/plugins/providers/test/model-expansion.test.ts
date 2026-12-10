@@ -11,11 +11,8 @@ import { after, before, describe, it, mock } from "node:test";
 import {
 	type Ctx,
 	BACKGROUND_CONTEXT as context,
-	type ModelId,
 	type P4Principal,
 	PluginError,
-	type ProviderId,
-	SessionModels,
 	sessionOf,
 	until,
 } from "@earendil-works/p4/v1";
@@ -30,9 +27,10 @@ import {
 	testModelProvider,
 	testServer,
 } from "@earendil-works/p4/v1/testing";
-import type { Budget, ExpandAt, SessionObjects } from "@earendil-works/p4/v1/worker";
+import type { SessionObjects } from "@earendil-works/p4/v1/worker";
+import type { Budget, ExpandAt } from "@earendil-works/p4/v1/worker/mentions";
 import { within } from "../../../test/until.ts";
-import { ModelProviderModels, NOT_OFFERED } from "../contract.ts";
+import { type ModelId, ModelProviderModels, NOT_OFFERED, type ProviderId, SessionModels } from "../contract.ts";
 import { MODEL_EXPANDER, THINKING_EXPANDER } from "../model-expansion.ts";
 
 let t: TestServer;

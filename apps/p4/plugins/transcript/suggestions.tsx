@@ -19,17 +19,10 @@
 // `typed` text, `@../notes/`), and no item goes on past the space (`@Anna` stays text while "Anna Smith" is reported).
 
 import { Composer, type ComposerSuggestionMatch, type ComposerSuggestionTrigger } from "@earendil-works/elanor-react";
-import type { JsonValue, MentionTypeName, MentionWhere, TableItem } from "@earendil-works/p4/v1";
-import {
-	byRank,
-	type Found,
-	type MentionTypeEntry,
-	MentionTypes,
-	useMessages,
-	useMessageText,
-	useNarrowViewport,
-	useRegistry,
-} from "@earendil-works/p4/v1/web";
+import type { JsonValue, TableItem } from "@earendil-works/p4/v1";
+import type { MentionTypeName, MentionWhere } from "@earendil-works/p4/v1/mentions";
+import { useMessages, useMessageText, useNarrowViewport, useRegistry } from "@earendil-works/p4/v1/web";
+import { byRank, type Found, type MentionTypeEntry, MentionTypes } from "@earendil-works/p4/v1/web/mentions";
 import { type ComponentType, memo, useCallback, useEffect, useMemo, useReducer, useState } from "react";
 import type { MessageChip } from "./chips.tsx";
 import styles from "./composer.module.css";

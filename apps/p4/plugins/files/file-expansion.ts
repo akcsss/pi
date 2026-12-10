@@ -9,16 +9,16 @@
 // file's); a path the machine doesn't find fails with a fixed reason.
 
 import type { Context, FacetSelf } from "@earendil-works/p4/v1";
+import type { ExecutionEnv } from "@earendil-works/p4/v1/worker";
 import {
 	type Availability,
 	type Budget,
-	type ExecutionEnv,
 	type ExpandAt,
 	type Expanded,
 	type MentionTypeWorker,
 	mentionExpander,
 	type ToolsAt,
-} from "@earendil-works/p4/v1/worker";
+} from "@earendil-works/p4/v1/worker/mentions";
 import { FileMention, type FileSubject } from "./file-mention.ts";
 
 const READABLE: Availability = { kind: "readable" };

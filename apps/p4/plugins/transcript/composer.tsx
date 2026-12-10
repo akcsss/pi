@@ -13,8 +13,10 @@
 // it marks the mentions the agent can't read (`mention-marks.ts`).
 
 import { Composer, type ComposerActions, type ComposerSubmitDetails, Notice } from "@earendil-works/elanor-react";
-import { BACKGROUND_CONTEXT, checkValue, type MentionWhere, type PersonId } from "@earendil-works/p4/v1";
-import { MentionTypes, useErrorText, useMe, useMessages, useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT, checkValue, type PersonId } from "@earendil-works/p4/v1";
+import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
+import { useErrorText, useMe, useMessages, useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
+import { MentionTypes } from "@earendil-works/p4/v1/web/mentions";
 import {
 	memo,
 	type ReactNode,

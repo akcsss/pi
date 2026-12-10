@@ -22,8 +22,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { completeStaged, stagedDir } from "@earendil-works/p4/v1/server";
 import {
-	completeStaged,
 	DEFAULT_PORT,
 	dataDirOf,
 	existingDataDir,
@@ -34,7 +34,6 @@ import {
 	openPrivateStore,
 	pis,
 	readConfig,
-	stagedDir,
 	takeStaged,
 	writePrivate,
 } from "../src/files.ts";

@@ -10,8 +10,10 @@
 // next search. A folder the machine says isn't there or isn't one is nothing found; any other failure (the
 // machine unreachable, Use gone) fails the search, so the list says why.
 
-import type { Context, MachineId, Reference } from "@earendil-works/p4/v1";
-import { DescriptionIcon, FolderIcon, messageOf, type SourceItem } from "@earendil-works/p4/v1/web";
+import type { Context, Reference } from "@earendil-works/p4/v1";
+import type { MachineId } from "@earendil-works/p4/v1/environments";
+import { DescriptionIcon, FolderIcon, messageOf } from "@earendil-works/p4/v1/web";
+import type { SourceItem } from "@earendil-works/p4/v1/web/mentions";
 import type { Files, FilesCompleted } from "./contract.ts";
 import type { FileSubject } from "./file-mention.ts";
 import { filePath, isPathQuery, pathLabel, pathStep } from "./file-open.ts";

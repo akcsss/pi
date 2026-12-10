@@ -12,10 +12,12 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, type Ctx, type MachineId, type P4Principal } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT, type Ctx, type P4Principal } from "@earendil-works/p4/v1";
+import type { MachineId } from "@earendil-works/p4/v1/environments";
 import { ids, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
-import type { Budget, ExpandAt, Expanded, OpenHarness, SessionObjects } from "@earendil-works/p4/v1/worker";
-import { NodeExecutionEnv } from "@earendil-works/p4/v1/worker";
+import { NodeExecutionEnv, type SessionObjects } from "@earendil-works/p4/v1/worker";
+import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
+import type { Budget, ExpandAt, Expanded } from "@earendil-works/p4/v1/worker/mentions";
 import { expandAt } from "../../mentions/expansion.ts";
 import { FILE_EXPANDER, FOLDER_NAMES } from "../file-expansion.ts";
 

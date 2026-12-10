@@ -3,23 +3,12 @@
 // its own; a tool card's link resolves a relative path against it. A pane in a subagent's view starts where that
 // subagent works (its run's place while one is under way, else its chosen one: target §9 "Subagents").
 
-import {
-	AgentKind,
-	type ConversationKey,
-	idOf,
-	type MachineId,
-	MachineV1,
-	type SessionId,
-	ThisDevice,
-} from "@earendil-works/p4/v1";
-import {
-	useConversationLocation,
-	useHeld,
-	useLive,
-	useMainConversation,
-	useThings,
-	useWatch,
-} from "@earendil-works/p4/v1/web";
+import { idOf, type SessionId } from "@earendil-works/p4/v1";
+import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
+import type { ConversationKey } from "@earendil-works/p4/v1/harness";
+import { AgentKind } from "@earendil-works/p4/v1/sessions";
+import { useHeld, useLive, useThings, useWatch } from "@earendil-works/p4/v1/web";
+import { useConversationLocation, useMainConversation } from "@earendil-works/p4/v1/web/sessions";
 
 /**
  * Where Files starts: not known yet, a machine and a folder on it (`undefined`: its home folder), or nowhere (no

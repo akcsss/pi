@@ -7,7 +7,6 @@
 import {
 	arr,
 	type Brand,
-	ConversationKey,
 	type JsonValue,
 	lit,
 	method,
@@ -23,7 +22,12 @@ import {
 	unknown,
 	type WorkspaceId,
 } from "@earendil-works/p4/v1";
+import { ConversationKey } from "@earendil-works/p4/v1/harness";
 import { mentionsPlugin } from "./plugin.ts";
+
+// The plugin's message catalog, for translations (`translations-de`).
+export { messages } from "./messages.ts";
+export { rankLabel } from "./rank.ts";
 
 /**
  * A mention type's name: `<plugin>.<short>`, made by its owner's `<plugin>Plugin.id(short)` (a thing kind's mention

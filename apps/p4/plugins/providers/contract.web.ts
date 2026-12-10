@@ -7,8 +7,17 @@
 // per provider for the page, shared across sessions and components), and answer the rows in the list's order,
 // `undefined` while loading or denied.
 
-import type { Context, ModelChoice, Reference, ThingId, Watchable } from "@earendil-works/p4/v1";
-import { BACKGROUND_CONTEXT, type SessionId, type WorkspaceId, withCancel } from "@earendil-works/p4/v1";
+import {
+	BACKGROUND_CONTEXT,
+	type Context,
+	type Reference,
+	type SessionId,
+	type ThingId,
+	type Watchable,
+	type WorkspaceId,
+	withCancel,
+} from "@earendil-works/p4/v1";
+import type { ModelChoice } from "@earendil-works/p4/v1/harness";
 import { plugin, useHeld, useHeldAll, useMessages, useWatch } from "@earendil-works/p4/v1/web";
 import { type Ref as ReactRef, useEffect, useMemo, useRef, useState } from "react";
 import {
