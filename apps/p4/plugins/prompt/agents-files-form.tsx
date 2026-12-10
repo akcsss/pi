@@ -13,14 +13,8 @@
 // project) only the note and the switches. One column, desktop and phone alike.
 
 import { Stack } from "@earendil-works/elanor-react";
-import {
-	type SessionId,
-	SessionWorkspace,
-	sessionOf,
-	type ThingId,
-	type WorkspaceId,
-	withTicks,
-} from "@earendil-works/p4/v1";
+import { type SessionId, sessionOf, type ThingId, type WorkspaceId, withTicks } from "@earendil-works/p4/v1";
+import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
 import {
 	ErrorLine,
 	type MakeProps,
@@ -35,13 +29,13 @@ import {
 	useHeld,
 	useLive,
 	useLocate,
-	useMainConversation,
 	useMakeState,
 	useMessages,
 	useOverriddenStart,
 	useRefState,
 	useWatch,
 } from "@earendil-works/p4/v1/web";
+import { useMainConversation } from "@earendil-works/p4/v1/web/sessions";
 import { useState } from "react";
 import { type AgentsFilesId, AgentsFilesKind, type AgentsFilesSwitches } from "./contract.ts";
 import { messages } from "./messages.ts";

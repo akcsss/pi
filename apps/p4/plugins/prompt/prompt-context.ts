@@ -7,18 +7,8 @@
 // holder always reads the worker's current read, and holding it wakes the session's worker. Plugin-internal: the
 // AGENTS.md files' Settings part holds it in a session (`agents-files-form.tsx`).
 
-import {
-	arr,
-	ConversationKey,
-	lit,
-	nul,
-	obj,
-	Session,
-	SessionId,
-	type Static,
-	str,
-	union,
-} from "@earendil-works/p4/v1";
+import { arr, lit, nul, obj, Session, SessionId, type Static, str, union } from "@earendil-works/p4/v1";
+import { ConversationKey } from "@earendil-works/p4/v1/harness";
 import { AgentsFilesId } from "./contract.ts";
 import { promptPlugin } from "./plugin.ts";
 
