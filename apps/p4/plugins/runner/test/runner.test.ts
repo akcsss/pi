@@ -1133,7 +1133,6 @@ describe("the local runner with the real worker", () => {
 			const fixtures = await workerScripts(WORKERS, context);
 			const plugins = [
 				...only(built, "runner"),
-				...only(built, "things"),
 				...only(built, "harness"),
 				...only(fixtures, "joining"),
 				...only(fixtures, "ending"),
