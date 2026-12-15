@@ -68,6 +68,8 @@ lower case on Linux and in the config family folder everywhere (it follows the X
   `env` or `tools`.
 - **pi-env deployed over SSH** to another machine goes where that machine's system puts it: pi-env's probe reports
   the remote system, its home and (Windows) `LOCALAPPDATA`, and the column of that system applies. The binary is `pi-env-<content hash>` (`.exe` on Windows) in the Tools folder.
+- **The console host** a Windows daemon runs terminals with (`conpty.dll` and `OpenConsole.exe`, embedded in the
+  daemon) is written on first use to `conpty-<content hash>` in the Tools folder, the daemon's own or a deployed one's.
 - **Not in the layout yet:** the coding agent's `~/.pi/agent`, and the files the composer uploads to the session's
   machine, `~/.pi/p4/uploads`.
 - On macOS everything but the settings, logs and caches is one tree, `~/Library/Application Support/Pi/`. Time
